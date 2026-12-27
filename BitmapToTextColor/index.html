@@ -13,7 +13,7 @@
 			color: #f00;
 		}
 		form[name="palette"] {
-			margin-bottom: 1rem;
+			margin-bottom: 10px;
 			font-size: 0;
 		}
 		input[name="color"] {
@@ -21,8 +21,8 @@
 			-moz-appearance: none;
 			appearance: none;
 			margin: 0;
-			width: 2rem;
-			height: 2rem;
+			width: 20px;
+			height: 20px;
 			border: 1px solid #000;
 		}
 		input[name="color"]:checked {
@@ -53,8 +53,8 @@
 				linear-gradient(#808080, #808080) bottom left / 50% 50% no-repeat;
 		}
 		.bitmap-dot[data-color="J"] {
-			background: linear-gradient(#808080, #808080) top right / 1.6rem 1.5rem no-repeat,
-				linear-gradient(#808080, #808080) bottom left / 1.5rem 1.6rem no-repeat;
+			background: linear-gradient(#808080, #808080) top right / 16px 15px no-repeat,
+				linear-gradient(#808080, #808080) bottom left / 15px 16px no-repeat;
 		}
 		[data-color="L"] { background-color: #ffff80; }
 		[data-color="N"] { background-color: #000080; }
@@ -69,16 +69,16 @@
 		[data-color="R"] { background: linear-gradient(90deg, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00); }
 
 		#bitmap {
-			margin-bottom: 1rem;
-			border-bottom: 0.1rem solid #808080;
-			border-right: 0.1rem solid #808080;
+			margin-bottom: 10px;
+			border-bottom: 1px solid #808080;
+			border-right: 1px solid #808080;
 		}
 		.bitmap-dot {
-			width: 3.1rem;
-			height: 3.1rem;
+			width: 31px;
+			height: 31px;
 			float: left;
-			border-top: 0.1rem solid #808080;
-			border-left: 0.1rem solid #808080;
+			border-top: 1px solid #808080;
+			border-left: 1px solid #808080;
 		}
 		.bitmap-row:after {
 			content: "";
@@ -86,10 +86,10 @@
 			clear: both;
 		}
 		#output {
-			width: 32rem;
-			height: 32rem;
-			font-size: 2.4rem;
-			line-height: 2.4rem;
+			width: 320px;
+			height: 320px;
+			font-size: 24px;
+			line-height: 24px;
 		}
 	</style>
 </head>
@@ -248,12 +248,8 @@
 
 			if (error) return;
 
-			var w = cols * 32;
-			var ws = String(w);
-			e_bitmap.style.width = `${ws.slice(0, -1)}.${ws.slice(-1)}rem`;
-			var h = rows * 32;
-			var hs = String(h);
-			e_bitmap.style.height = `${hs.slice(0, -1)}.${hs.slice(-1)}rem`;
+			e_bitmap.style.width = `${cols * 32}px`;
+			e_bitmap.style.height = `${rows * 32}px`;
 			e_bitmap.innerHTML = "";
 			bitmap = Array(rows).fill().map(() => Array(cols).fill(0));
 

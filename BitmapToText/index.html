@@ -10,24 +10,24 @@
 			white-space: pre;
 		}
 		#input {
-			width: 48rem;
-			height: 48rem;
-			font-size: 1.6rem;
-			line-height: 1.6rem;
+			width: 480px;
+			height: 480px;
+			font-size: 16px;
+			line-height: 16px;
 		}
 		#error {
 			color: #f00;
 		}
 		#bitmap {
-			border-bottom: 0.1rem solid #808080;
-			border-right: 0.1rem solid #808080;
+			border-bottom: 1px solid #808080;
+			border-right: 1px solid #808080;
 		}
 		.bitmap-dot {
-			width: 3.1rem;
-			height: 3.1rem;
+			width: 31px;
+			height: 31px;
 			float: left;
-			border-top: 0.1rem solid #808080;
-			border-left: 0.1rem solid #808080;
+			border-top: 1px solid #808080;
+			border-left: 1px solid #808080;
 		}
 		.bitmap-row:after {
 			content: "";
@@ -38,14 +38,14 @@
 			background-color: #000;
 		}
 		.block {
-			font-size: 2.4rem;
-			width: 2.4rem;
+			font-size: 24px;
+			width: 24px;
 		}
 		#output {
-			width: 32rem;
-			height: 32rem;
-			font-size: 2.4rem;
-			line-height: 2.4rem;
+			width: 320px;
+			height: 320px;
+			font-size: 24px;
+			line-height: 24px;
 		}
 	</style>
 </head>
@@ -191,12 +191,8 @@
 
 			if (error) return;
 
-			var w = cols * 32;
-			var ws = String(w);
-			e_bitmap.style.width = `${ws.slice(0, -1)}.${ws.slice(-1)}rem`;
-			var h = rows * 32;
-			var hs = String(h);
-			e_bitmap.style.height = `${hs.slice(0, -1)}.${hs.slice(-1)}rem`;
+			e_bitmap.style.width = `${cols * 32}px`;
+			e_bitmap.style.height = `${rows * 32}px`;
 			e_bitmap.innerHTML = "";
 			bitmap = Array(rows).fill().map(() => Array(cols).fill(0));
 

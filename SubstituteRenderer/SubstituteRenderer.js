@@ -20,9 +20,8 @@ var sh = text.scrollHeight - 96;
 })();
 
 function autoExpand() {
-	text.style.height = "9.6rem";
-	var height = String(Math.max(96, text.scrollHeight - sh));
-	text.style.height = `${height.slice(0, -1)}.${height.slice(-1)}rem`;
+	text.style.height = "96px";
+	text.style.height = `${Math.max(96, text.scrollHeight - sh)}px`;
 }
 
 function changeText() {
@@ -267,7 +266,7 @@ function textProcess(d) {
 			}
 		}
 		var l = div.textContent.match(/\n/g).length;
-		div.style.fontSize = `${3.2 / l}rem`;
+		div.style.fontSize = `${32 / l}px`;
 		return div;
 	}
 
@@ -328,8 +327,8 @@ function textProcess(d) {
 		var l = div.textContent.match(/\n/g).length;
 		var d = div.children;
 		for (var j = 0; j < d.length; j++) {
-			d[j].style.width = `${3.2 / l}rem`;
-			d[j].style.height = `${3.2 / l}rem`;
+			d[j].style.width = `${32 / l}px`;
+			d[j].style.height = `${32 / l}px`;
 		}
 		return div;
 	}
@@ -634,12 +633,12 @@ function changeLineGap() {
 		break;
 	}
 	if (document.form1.autoexpand.checked) render.classList.add("autoexpand");
-	var top = ((Number(line_height) - 1) * 1.6).toFixed(1);
+	var top = (Number(line_height) - 1) * 16;
 	custom_linegap.textContent = `#render {
 	line-height: ${line_height};
 }
 #render>.part,#render>.bitmap {
-	top: ${top}rem;
+	top: ${top}px;
 }`;
 }
 function changeLineHeight() {
@@ -768,12 +767,8 @@ function makeBitmap() {
 
 	if (error) return;
 
-	var w = cols * 32;
-	var ws = String(w);
-	e_bitmap.style.width = `${ws.slice(0, -1)}.${ws.slice(-1)}rem`;
-	var h = rows * 32;
-	var hs = String(h);
-	e_bitmap.style.height = `${hs.slice(0, -1)}.${hs.slice(-1)}rem`;
+	e_bitmap.style.width = `${cols * 32}px`;
+	e_bitmap.style.height = `${rows * 32}px`;
 	e_bitmap.innerHTML = "";
 	bitmap = Array(rows).fill().map(() => Array(cols).fill(0));
 
