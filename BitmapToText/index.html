@@ -191,8 +191,10 @@
 
 			if (error) return;
 
-			e_bitmap.style.width = `${cols * 32}px`;
-			e_bitmap.style.height = `${rows * 32}px`;
+			var w = cols * 32;
+			e_bitmap.style.width = `${w}px`;
+			var h = rows * 32;
+			e_bitmap.style.height = `${h}px`;
 			e_bitmap.innerHTML = "";
 			bitmap = Array(rows).fill().map(() => Array(cols).fill(0));
 
